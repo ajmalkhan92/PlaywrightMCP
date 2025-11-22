@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Test Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .summary-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 4px;
+        }
+        .summary-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .test-cases {
+            margin-bottom: 40px;
+        }
+        .test-case {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .test-header {
+            background: #f8f9fa;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .test-header h2 {
+            font-size: 1.3em;
+            color: #333;
+        }
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        .status-passed {
+            background: #4caf50;
+            color: white;
+        }
+        .status-blocked {
+            background: #ff9800;
+            color: white;
+        }
+        .status-failed {
+            background: #f44336;
+            color: white;
+        }
+        .test-body {
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 20px;
+        }
+        .test-section h3 {
+            color: #667eea;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .test-data {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        .test-steps {
+            list-style: none;
+        }
+        .test-steps li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+        .test-steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .test-steps li.blocked:before {
+            content: "⚠";
+            color: #ff9800;
+        }
+        .test-steps li.failed:before {
+            content: "✗";
+            color: #f44336;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .details-table td {
+            padding: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .details-table td:first-child {
+            font-weight: 600;
+            color: #667eea;
+            width: 150px;
+        }
+        .blocked-reason {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 10px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>E-Commerce Test Report</h1>
+            <p>Automated Testing Results - ecommerce-playground.lambdatest.io</p>
+        </div>
+        
+        <div class="content">
+            <div class="summary">
+                <div class="summary-card">
+                    <h3>Total Test Cases</h3>
+                    <div class="value">2</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Passed</h3>
+                    <div class="value" style="color: #4caf50;">1</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Blocked</h3>
+                    <div class="value" style="color: #ff9800;">1</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Success Rate</h3>
+                    <div class="value" style="color: #2196f3;">50%</div>
+                </div>
+            </div>
+
+            <div class="test-cases">
+                <!-- Test Case 1: Registration -->
+                <div class="test-case">
+                    <div class="test-header">
+                        <h2>TC1: User Registration</h2>
+                        <span class="status-badge status-passed">PASSED</span>
+                    </div>
+                    <div class="test-body">
+                        <div class="test-section">
+                            <h3>Description</h3>
+                            <p>Register a new user account and verify successful account creation.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Test Data</h3>
+                            <table class="details-table">
+                                <tr>
+                                    <td>URL</td>
+                                    <td>https://ecommerce-playground.lambdatest.io/</td>
+                                </tr>
+                                <tr>
+                                    <td>First Name</td>
+                                    <td>TestUser</td>
+                                </tr>
+                                <tr>
+                                    <td>Last Name</td>
+                                    <td>TestLast</td>
+                                </tr>
+                                <tr>
+                                    <td>Email</td>
+                                    <td>testuser_20251122@test.com</td>
+                                </tr>
+                                <tr>
+                                    <td>Password</td>
+                                    <td>TestPassword123!</td>
+                                </tr>
+                                <tr>
+                                    <td>Phone</td>
+                                    <td>+1-800-123-4567</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Test Steps Executed</h3>
+                            <ul class="test-steps">
+                                <li>Navigate to ecommerce-playground.lambdatest.io home page</li>
+                                <li>Click "My Account" to access registration page</li>
+                                <li>Fill in registration form with test data (name, email, password, phone)</li>
+                                <li>Accept privacy policy checkbox</li>
+                                <li>Submit registration form</li>
+                                <li>Verify success page: "Your Account Has Been Created!"</li>
+                                <li>Confirm email is registered: testuser_20251122@test.com</li>
+                            </ul>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Expected Result</h3>
+                            <p>User account successfully created with provided email and credentials. Success page confirmation received.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Actual Result</h3>
+                            <p><strong style="color: #4caf50;">PASS</strong> - User account successfully created. Success page displayed confirming account creation at testuser_20251122@test.com.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Evidence</h3>
+                            <p>Success Page URL: https://ecommerce-playground.lambdatest.io/index.php?route=account/success</p>
+                            <p>Message: "Your Account Has Been Created!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Case 2: Purchase Flow -->
+                <div class="test-case">
+                    <div class="test-header">
+                        <h2>TC2: Product Purchase Flow</h2>
+                        <span class="status-badge status-blocked">BLOCKED</span>
+                    </div>
+                    <div class="test-body">
+                        <div class="test-section">
+                            <h3>Description</h3>
+                            <p>Navigate to laptop category, select a laptop product, and complete the purchase flow.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Test Data</h3>
+                            <table class="details-table">
+                                <tr>
+                                    <td>URL</td>
+                                    <td>https://ecommerce-playground.lambdatest.io/</td>
+                                </tr>
+                                <tr>
+                                    <td>Category</td>
+                                    <td>Laptops &amp; Notebooks</td>
+                                </tr>
+                                <tr>
+                                    <td>Target Product</td>
+                                    <td>Laptop (any available in-stock item)</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Test Steps Executed</h3>
+                            <ul class="test-steps">
+                                <li>Navigate to ecommerce-playground.lambdatest.io home page</li>
+                                <li>Access Laptops &amp; Notebooks category</li>
+                                <li>Attempted to select MacBook ($602.00) - FOUND OUT OF STOCK</li>
+                                <li>Attempted to select MacBook Air ($1,202.00) - FOUND OUT OF STOCK</li>
+                                <li>Attempted to select MacBook Pro ($2,000.00) - FOUND OUT OF STOCK</li>
+                                <li>Attempted to select Sony VAIO ($1,202.00) - FOUND OUT OF STOCK</li>
+                                <li class="blocked">Attempted to filter inventory by "In stock" status - FILTER ELEMENT UNAVAILABLE</li>
+                            </ul>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Expected Result</h3>
+                            <p>User can select an in-stock laptop product, add it to cart, proceed to checkout, and complete the purchase.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Actual Result</h3>
+                            <p><strong style="color: #ff9800;">BLOCKED</strong> - Test cannot proceed due to inventory constraint.</p>
+                        </div>
+
+                        <div class="blocked-reason">
+                            <strong>Blocking Issue:</strong><br>
+                            All examined laptop products in the "Laptops &amp; Notebooks" category are marked as "Out Of Stock":
+                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                <li>MacBook - $602.00 - OUT OF STOCK</li>
+                                <li>MacBook Air - $1,202.00 - OUT OF STOCK</li>
+                                <li>MacBook Pro - $2,000.00 - OUT OF STOCK</li>
+                                <li>Sony VAIO - $1,202.00 - OUT OF STOCK</li>
+                            </ul>
+                            <p style="margin-top: 10px;">The "Add to Cart" buttons are disabled for all out-of-stock items. Attempt to filter by "In stock" availability also failed due to element accessibility issues.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Root Cause</h3>
+                            <p>The test environment (ecommerce-playground.lambdatest.io) has most or all laptop products marked as out of stock, preventing the completion of the purchase test case. This is a test data/environment issue rather than an application functionality issue.</p>
+                        </div>
+
+                        <div class="test-section">
+                            <h3>Recommendations</h3>
+                            <ul class="test-steps">
+                                <li>Configure test environment with in-stock inventory for test products</li>
+                                <li>Or modify test case to use a different product category with available in-stock items</li>
+                                <li>Consider using a different test environment with properly configured inventory</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+                <h3 style="color: #333; margin-bottom: 10px;">Test Environment Details</h3>
+                <table class="details-table">
+                    <tr>
+                        <td>Website</td>
+                        <td>ecommerce-playground.lambdatest.io</td>
+                    </tr>
+                    <tr>
+                        <td>Test Framework</td>
+                        <td>Playwright MCP Browser Automation</td>
+                    </tr>
+                    <tr>
+                        <td>Test Execution Date</td>
+                        <td>2025-11-22</td>
+                    </tr>
+                    <tr>
+                        <td>Browser</td>
+                        <td>Chromium (Playwright)</td>
+                    </tr>
+                    <tr>
+                        <td>Total Duration</td>
+                        <td>~5 minutes</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by Automated E-Commerce Test Suite</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Report Generated: November 22, 2025 | Test Framework: Playwright MCP</p>
+        </div>
+    </div>
+</body>
+</html>

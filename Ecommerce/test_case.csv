@@ -1,0 +1,9 @@
+Test Case Id,Test case Description,Test case steps,Exected Result,Actual Result,Status
+1,Check whether register flow fo  ecommerce playground works fine,"1. Go to the URL https://ecommerce-playground.lambdatest.io/
+2. Register a new accout from my account section
+3. Create a new user in the registration form with valid details
+4. Verify that the user is created successfully and can log in with the new credentials",User should be created and able to login successfully,,
+2,Check whether the new user can purchase a monitor from the ecommerce site,"1. Go to the URL https://ecommerce-playground.lambdatest.io/
+2. Login with valid credentials.
+3. Navigate to the ""Products"" section.
+4. Purchase a Laptop and check whether the purchase flow works fine",User should able to checkout and purchase a product,,
